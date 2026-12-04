@@ -19,3 +19,6 @@ data/*.db
 .DS_Store
 Thumbs.db
 *.swp
+
+# Environment secrets — NEVER commit
+.env

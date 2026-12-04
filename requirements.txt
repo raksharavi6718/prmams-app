@@ -6,3 +6,4 @@ scikit-learn
 plotly
 python-multipart
 pytest
+httpx

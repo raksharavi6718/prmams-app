@@ -22,6 +22,7 @@ from app.auth import get_current_user, require_admin
 from app.db.database import get_connection
 from app.db.schema import create_all_tables
 from app.db.seed_data import seed_database
+from app.routes.ai_analyzer import router as ai_analyzer_router
 from app.routes.analytics import router as analytics_router
 from app.routes.auth import router as auth_router
 from app.routes.data_io import router as data_io_router
@@ -73,6 +74,7 @@ app.include_router(risks_router,       dependencies=[Depends(get_current_user)])
 app.include_router(mitigations_router, dependencies=[Depends(get_current_user)])
 app.include_router(analytics_router,   dependencies=[Depends(get_current_user)])
 app.include_router(data_io_router,     dependencies=[Depends(get_current_user)])
+app.include_router(ai_analyzer_router)
 
 
 # ---------------------------------------------------------------------------

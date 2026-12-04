@@ -20,6 +20,7 @@ import { renderMitigations } from './mitigations.js';
 import { renderAnalytics }   from './analytics.js';
 import { renderPredictions } from './predictions.js';
 import { renderReports }     from './reports.js';
+import { renderAiAnalyzer }  from './ai_analyzer.js';
 import { toast, animateViewIn, apiFetch } from './ui.js';
 import { initAuth } from './auth.js';
 
@@ -33,6 +34,7 @@ const VIEW_TITLES = {
   'risk-register': 'Risk Register',
   'heatmap':       '5×5 Risk Heatmap',
   'mitigations':   'Mitigations',
+  'ai-analyzer':   'AI Risk Analyzer',
   'analytics':     'Risk Analytics',
   'predictions':   'Predictions & What-If',
   'reports':       'Reports & Data',
@@ -141,6 +143,8 @@ function _activateView(viewName) {
     renderPredictions(container);
   } else if (viewName === 'reports') {
     renderReports(container);
+  } else if (viewName === 'ai-analyzer') {
+    renderAiAnalyzer(container);
   } else {
     _renderPlaceholder(container, viewName);
   }
@@ -272,6 +276,8 @@ function _bindRefresh() {
           await renderPredictions(container);
         } else if (_currentView === 'reports') {
           await renderReports(container);
+        } else if (_currentView === 'ai-analyzer') {
+          renderAiAnalyzer(container);
         }
       }
       toast('Dashboard refreshed with latest data', 'success', 2500);
